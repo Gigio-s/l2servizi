@@ -202,3 +202,22 @@ a,button,label{-webkit-tap-highlight-color:rgba(243,210,122,.35)}
 @media (max-width:767px),(max-height:500px) and (max-width:950px){
 .scorri{font-size:15px}.sotto-casa{padding-top:52px}.sotto-casa .blocco{margin-bottom:68px}.lista-servizi{grid-template-columns:1fr;gap:12px}.lista-servizi li{padding:18px}.sotto-casa .bottone+.bottone{margin-top:12px}.home .azioni{transform:translateY(110%)}.home.sceso .azioni{transform:none}.home .piede{padding-bottom:calc(56px + env(safe-area-inset-bottom))}
 }
+
+/* ---------- Icona WhatsApp e menu su schermi bassi (25/12/2026) ---------- */
+.servizio .wa-fisso{bottom:18px}.wa-fisso:hover{background:#1ebe5a}
+@media (max-width:767px),(max-height:500px) and (max-width:950px){.home .wa-fisso{display:none}}
+@media (min-width:768px) and (max-height:640px) and (min-height:501px),(min-width:951px) and (max-height:640px){.menu{top:28px}.menu-casa{width:42px;height:62px;margin-bottom:14px}.menu li{margin-bottom:5px}.menu .stacco{margin-top:12px}.menu .largo{margin-top:14px}.menu .titolo{margin-bottom:8px}}
+
+/* ---------- WhatsApp in evidenza (25/12/2026) ---------- */
+.bottone.wa{background:#167c3f;border-color:#167c3f;color:#fff}.bottone.wa svg{width:18px;height:18px;margin:-3px 7px -4px 0}.bottone.wa:hover{background:#0f6331;color:#fff}
+.subito{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;padding:0 20px;margin:-100px 0 100px}.subito .bottone{margin:0;padding:15px 20px;font-size:14px}
+.batte{animation:batte 2.6s infinite}@keyframes batte{0%{box-shadow:0 0 0 0 rgba(22,124,63,.5)}70%,100%{box-shadow:0 0 0 12px rgba(22,124,63,0)}}
+@media (prefers-reduced-motion:reduce){.batte{animation:none}}
+@media (max-width:767px),(max-height:500px) and (max-width:950px){
+.bottone.wa svg{width:22px;height:22px;margin:0 8px 0 0}
+.subito{display:grid;grid-template-columns:1fr 1fr;padding:0 24px;margin:-28px 0 44px}.subito .bottone{padding:12px 8px;font-size:14px}.subito .wa{grid-column:1/-1;font-size:16px;min-height:54px}
+.scelta .verde{grid-column:1/-1;background:#1b8f49;color:#fff}.scelta .tel{border:2px solid #fff;color:#fff}.scelta i{font-style:normal}.scelta .verde span{display:inline-block}.scelta .verde span::first-letter{text-transform:uppercase}
+.azioni{grid-template-columns:1.25fr 1fr 1fr}.azioni .wa{background:#167c3f}
+}
+@media (max-height:640px) and (max-width:767px){.scelta .tel,.scelta i{display:none}.scelta .verde{grid-column:auto;font-size:14px}.scelta .giallo{font-size:14px}}
+@media (max-height:500px) and (max-width:950px) and (orientation:landscape){.scelta .tel,.scelta i{display:none}.scelta .verde{grid-column:auto;font-size:14px}}
