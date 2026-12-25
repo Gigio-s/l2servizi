@@ -27,7 +27,7 @@ Questo file non si legge dal sito: netlify.toml lo blocca.
 ## Dopo che e' online
 - [ ] Modulo: attivare Forms e avviso email in Netlify, invio di prova, pagina "Richiesta inviata"
 - [ ] HTTPS, un solo indirizzo (l2servizi.it), securityheaders.com, PageSpeed da telefono
-- [ ] Se la console del browser non segnala nulla, togliere "-Report-Only" in netlify.toml
+- [x] Content-Security-Policy attiva dal 25/12/2026, console pulita
 - [ ] Search Console e sitemap
 
 ## Se si accendono le statistiche, aggiungere alla Content-Security-Policy
