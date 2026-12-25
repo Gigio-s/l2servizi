@@ -1,0 +1,102 @@
+/* L2 Servizi - condominio interattivo in home */
+.l2-palazzo .l2-light{opacity:0;transition:opacity .35s ease}
+.l2-palazzo .l2-label{opacity:0;transition:opacity .35s ease, transform .35s ease;transform:translateX(10px)}
+.l2-palazzo .l2-floor{cursor:pointer;outline:none}
+.l2-palazzo.is-f0 .light-f0,.l2-palazzo.is-f1 .light-f1,.l2-palazzo.is-f2 .light-f2,.l2-palazzo.is-f3 .light-f3{opacity:1}
+.l2-palazzo.is-f0 .label-f0,.l2-palazzo.is-f1 .label-f1,.l2-palazzo.is-f2 .label-f2,.l2-palazzo.is-f3 .label-f3{opacity:1;transform:none}
+@media (max-width:767px),(max-height:500px) and (max-width:950px){.l2-palazzo .l2-label{display:none}}
+
+/* ---------- Interni al clic ---------- */
+.l2-palazzo .l2-interior{opacity:0;transform:scaleY(0);transform-box:fill-box;transform-origin:50% 50%;transition:transform .55s cubic-bezier(.7,0,.2,1),opacity .2s;pointer-events:none}
+.l2-palazzo.open-f2 .interior-f2,.l2-palazzo.open-f1 .interior-f1,.l2-palazzo.open-f3 .interior-f3,.l2-palazzo.open-f0 .interior-f0{opacity:1;transform:none}
+.l2-palazzo.is-open .l2-label{opacity:0!important}
+.l2-palazzo .leg{transform-box:fill-box;transform-origin:50% 0}
+.l2-palazzo [class*="open-"] .leg{}
+/* omino che cammina */
+.l2-palazzo .walker{transform-box:fill-box;transform-origin:50% 100%}
+.l2-palazzo.open-f2 .walker{animation:l2walk 6s .6s infinite ease-in-out}
+.l2-palazzo.open-f2 .walker .leg-a{animation:l2step .5s infinite alternate ease-in-out}
+.l2-palazzo.open-f2 .walker .leg-b{animation:l2step .5s infinite alternate-reverse ease-in-out}
+@keyframes l2walk{0%{transform:translateX(0) scaleX(1)}42%{transform:translateX(200px) scaleX(1)}50%{transform:translateX(200px) scaleX(-1)}92%{transform:translateX(0) scaleX(-1)}100%{transform:translateX(0) scaleX(1)}}
+@keyframes l2step{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
+/* omino col nastro */
+.l2-palazzo .arm-tape{transform-box:view-box;transform-origin:560px 412px}
+.l2-palazzo.open-f2 .arm-tape{animation:l2tape .7s infinite alternate ease-in-out}
+@keyframes l2tape{from{transform:translateX(0)}to{transform:translateX(18px)}}
+
+/* ---------- Montamobili ---------- */
+.l2-palazzo .l2-lift{opacity:0;transition:opacity .3s;pointer-events:none}
+.l2-palazzo.open-f2 .l2-lift{opacity:1}
+.l2-palazzo .lift-arm{transform-box:view-box;transform-origin:190px 836px;transform:rotate(-176deg) scale(.42);transition:transform 1.3s cubic-bezier(.6,0,.2,1) .3s}
+.l2-palazzo.open-f2 .lift-arm{transform:rotate(-74deg) scale(1)}
+.l2-palazzo .lift-upright{transform:rotate(74deg)}
+.l2-palazzo .lift-car{opacity:0;transform:translateX(380px)}
+.l2-palazzo.open-f2 .lift-car{opacity:1;transition:opacity .3s 1.5s;animation:l2car 6s 1.7s infinite ease-in-out}
+.l2-palazzo.open-f2 .lift-sofa{animation:l2sofa 6s 1.7s infinite}
+@keyframes l2car{0%,12%{transform:translateX(380px)}52%,64%{transform:translateX(60px)}100%{transform:translateX(380px)}}
+@keyframes l2sofa{0%,60%{opacity:1}64%,96%{opacity:0}100%{opacity:1}}
+
+/* ---------- Scheda servizio ---------- */
+.l2-card{position:absolute;right:40px;bottom:48px;z-index:20;width:340px;max-width:calc(100vw - 40px);background:#fff;color:#0b0f16;border:3px solid #0b0f16;padding:22px 22px 20px;box-shadow:8px 8px 0 #0b0f16;opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .35s .35s,transform .35s .35s}
+.l2-card.is-visible{opacity:1;transform:none;pointer-events:auto}
+.l2-card__eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;margin:0 0 6px;opacity:.7}
+.l2-card__title{font-size:30px;line-height:1.05;font-weight:800;font-stretch:condensed;text-transform:uppercase;margin:0 0 10px}
+.l2-card__text{font-size:15px;line-height:1.5;margin:0 0 16px}
+.l2-card__actions{display:flex;gap:10px;flex-wrap:wrap}
+.l2-card__btn{display:inline-block;padding:10px 16px;border:3px solid #0b0f16;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:#0b0f16}
+.l2-card__btn--main{background:#f3d27a}
+.l2-card__close{position:absolute;top:8px;right:10px;border:0;background:none;font-size:26px;line-height:1;cursor:pointer;color:#0b0f16}
+@media (max-width:767px),(max-height:500px) and (max-width:950px){.l2-card{left:16px;right:16px;bottom:16px;width:auto;padding:14px 16px;box-shadow:5px 5px 0 #0b0f16}.l2-card__title{font-size:22px;margin-bottom:6px}.l2-card__text{font-size:13px;margin-bottom:10px}.l2-card__btn{padding:8px 10px;font-size:11px}}
+
+/* ---------- Primo piano: pittura ---------- */
+.l2-palazzo .paint-f1{transform-box:fill-box;transform-origin:0 50%;transform:scaleX(0)}
+.l2-palazzo.open-f1 .paint-f1{animation:l2paint 8s .6s infinite linear}
+.l2-palazzo.open-f1 .painter{animation:l2roll 8s .6s infinite linear}
+.l2-palazzo.open-f1 .painter .leg-a{animation:l2step .45s infinite alternate ease-in-out}
+.l2-palazzo.open-f1 .painter .leg-b{animation:l2step .45s infinite alternate-reverse ease-in-out}
+.l2-palazzo .roller{transform-box:fill-box;transform-origin:50% 50%}
+.l2-palazzo.open-f1 .roller{animation:l2updown .6s infinite alternate ease-in-out}
+@keyframes l2paint{0%{transform:scaleX(0);opacity:1}82%{transform:scaleX(1);opacity:1}94%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+@keyframes l2roll{0%{transform:translateX(0)}82%{transform:translateX(420px)}94%{transform:translateX(420px)}100%{transform:translateX(0)}}
+@keyframes l2updown{from{transform:translateY(0)}to{transform:translateY(-14px)}}
+
+/* ---------- Terzo piano: pulizie ---------- */
+.l2-palazzo .mopper,.l2-palazzo .carrier{transform-box:fill-box;transform-origin:50% 100%}
+.l2-palazzo.open-f3 .mopper{animation:l2walk 5s .6s infinite ease-in-out}
+.l2-palazzo.open-f3 .mopper .leg-a,.l2-palazzo.open-f0 .leg-a{animation:l2step .5s infinite alternate ease-in-out}
+.l2-palazzo.open-f3 .mopper .leg-b,.l2-palazzo.open-f0 .leg-b{animation:l2step .5s infinite alternate-reverse ease-in-out}
+.l2-palazzo .mop{transform-box:view-box;transform-origin:0 0}
+.l2-palazzo.open-f3 .mop{animation:l2sway .5s infinite alternate ease-in-out}
+.l2-palazzo .wipe{transform-box:fill-box;transform-origin:100% 100%}
+.l2-palazzo.open-f3 .wipe{animation:l2wipe .9s infinite ease-in-out}
+.l2-palazzo .spark{opacity:0}
+.l2-palazzo.open-f3 .spark{animation:l2spark 1.6s infinite}
+.l2-palazzo.open-f3 .spark-1{animation-delay:.5s}.l2-palazzo.open-f3 .spark-2{animation-delay:1s}
+@keyframes l2sway{from{transform:translateX(-4px)}to{transform:translateX(6px)}}
+@keyframes l2wipe{0%{transform:translate(0,0)}25%{transform:translate(-8px,-6px)}50%{transform:translate(0,-12px)}75%{transform:translate(8px,-6px)}100%{transform:translate(0,0)}}
+@keyframes l2spark{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1)}}
+.l2-palazzo .spark{transform-box:fill-box;transform-origin:50% 50%}
+
+/* ---------- Piano terra: garage, giardino, esterni ---------- */
+.l2-palazzo .l2-exterior{opacity:0;transition:opacity .45s;pointer-events:none}
+.l2-palazzo.open-f0 .exterior-f0{opacity:1}
+.l2-palazzo .paint-f0{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0)}
+.l2-palazzo.open-f0 .paint-f0{animation:l2paintup 9s .6s infinite linear}
+@keyframes l2paintup{0%{transform:scaleY(0);opacity:1}80%{transform:scaleY(1);opacity:1}92%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+.l2-palazzo .outpaint{transform-box:view-box}
+.l2-palazzo.open-f0 .outpaint{animation:l2pole 9s .6s infinite linear}
+@keyframes l2pole{0%{transform:translateY(0)}80%{transform:translateY(-30px)}92%{transform:translateY(-30px)}100%{transform:translateY(0)}}
+.l2-palazzo.open-f0 .carrier{animation:l2carry 4s .4s infinite ease-in-out}
+@keyframes l2carry{0%{transform:translateX(0) scaleX(-1)}45%{transform:translateX(-160px) scaleX(-1)}50%{transform:translateX(-160px) scaleX(1)}95%{transform:translateX(0) scaleX(1)}100%{transform:translateX(0) scaleX(-1)}}
+.l2-palazzo .mowman{transform-box:fill-box;transform-origin:50% 100%}
+.l2-palazzo.open-f0 .mowman{animation:l2mow 5s .4s infinite ease-in-out}
+@keyframes l2mow{0%{transform:translateX(0) scaleX(1)}45%{transform:translateX(120px) scaleX(1)}50%{transform:translateX(120px) scaleX(-1)}95%{transform:translateX(0) scaleX(-1)}100%{transform:translateX(0) scaleX(1)}}
+.l2-palazzo.open-f0 .light-f0{opacity:0!important}
+
+.l2-palazzo{fill:none;overflow:visible;width:min(82vh,92vw);height:auto}
+@media (max-width:767px),(max-height:500px) and (max-width:950px){.l2-palazzo{width:94vw;transform:translateY(-12vh)}}
+@media (prefers-reduced-motion:reduce){.l2-palazzo *{animation-duration:.01s!important;animation-iteration-count:1!important}}
+
+/* scene nuove */
+.l2-palazzo.open-f0 .light-f0{opacity:1!important}
+.l2-card__close{z-index:2;padding:4px 8px}

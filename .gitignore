@@ -1,0 +1,12 @@
+.DS_Store
+Thumbs.db
+desktop.ini
+.netlify/
+node_modules/
+.env
+.env.*
+!.env.example
+*.zip
+# foto non piu' usate
+assets/img/traslochi-ducato.webp
+assets/img/esterni-verde.webp
