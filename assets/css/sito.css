@@ -221,3 +221,10 @@ a,button,label{-webkit-tap-highlight-color:rgba(243,210,122,.35)}
 }
 @media (max-height:640px) and (max-width:767px){.scelta .tel,.scelta i{display:none}.scelta .verde{grid-column:auto;font-size:14px}.scelta .giallo{font-size:14px}}
 @media (max-height:500px) and (max-width:950px) and (orientation:landscape){.scelta .tel,.scelta i{display:none}.scelta .verde{grid-column:auto;font-size:14px}}
+
+/* ---------- Avviso cookie compatto su telefono (25/12/2026) ---------- */
+@media (max-width:767px),(max-height:500px) and (max-width:950px){
+.avviso,.con-azioni .avviso{left:10px;right:10px;width:auto;padding:12px 14px 4px;font-size:13.5px;line-height:1.4;border-width:2px}
+.avviso .scelte{margin-top:10px;gap:8px}.avviso .scelte button{padding:0 8px;min-height:44px}.avviso .altro{margin-top:0;font-size:13px}
+.home .avviso{top:10px;bottom:auto}
+}

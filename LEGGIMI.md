@@ -12,7 +12,7 @@ Questo file non si legge dal sito: netlify.toml lo blocca.
 ## Decisioni e deroghe al manuale
 - Aspetto invariato rispetto alla versione scelta da Luca
 - Cartella "font" invece di "fonts": era gia' cosi'
-- Statistiche pronte ma spente, finche' non ci sono i due account
+- Statistiche accese dal 25/12/2026, solo dopo il consenso: Clarity e Google Analytics 4
 - Conservazione delle richieste: 12 mesi. E' una proposta, la conferma Luca
 - Modulo: Netlify Forms, deciso da Luca il 24/12/2026. Avviso email da attivare nel pannello Netlify
 - Verde: lo fanno imprese abilitate (legge 154/2016, art. 12), con preventivo e fattura propri. I nomi restano privati
@@ -30,7 +30,7 @@ Questo file non si legge dal sito: netlify.toml lo blocca.
 - [x] Content-Security-Policy attiva dal 25/12/2026, console pulita
 - [ ] Search Console e sitemap
 
-## Se si accendono le statistiche, aggiungere alla Content-Security-Policy
+## Indirizzi delle statistiche, gia' aggiunti alla Content-Security-Policy
 - Clarity: script-src e connect-src https://*.clarity.ms
 - Analytics: script-src https://www.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com
 
